@@ -1,5 +1,5 @@
 <?php
-require 'config.php';
+require '../config.php';
 
 // 1) jib patient b id mn URL
 if (!isset($_GET['id'])) {
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ':id'           => $id,
     ]);
 
-    header('Location: patients.php');
+    header('Location: ../patients.php');
     exit;
 }
 ?>
@@ -46,6 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Edit Patient</title>
 </head>
 <body>
+    <a href="../patients.php" style="color : blue"><-- Return patients page</a>
 <h1>Edit Patient</h1>
 <form method="post">
     <input name="first_name"  value="<?= htmlspecialchars($patient['first_name']) ?>">
