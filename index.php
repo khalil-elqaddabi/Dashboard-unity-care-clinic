@@ -23,6 +23,7 @@ $departmentStatus = $pdo->query("SELECT departmemt_name FROM departments LIMIT 5
     <title>Admin Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://kit.fontawesome.com/fd784d3edb.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="bg-gray-900 text-white min-h-screen font-montserrat">
     <!-- Header -->
@@ -103,37 +104,7 @@ $departmentStatus = $pdo->query("SELECT departmemt_name FROM departments LIMIT 5
             <section class="bg-gray-800/40 backdrop-blur-sm border border-gray-600 rounded-xl p-6">
                 <h3 class="text-xl font-bold mb-6">Status</h3>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-sm">
-                        <thead>
-                            <tr class="border-b-2 border-gray-700">
-                                <th class="text-left py-4 px-6 font-semibold">Patients</th>
-                                <th class="text-left py-4 px-6 font-semibold">Doctors</th>
-                                <th class="text-left py-4 px-6 font-semibold">Departments</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-700">
-                            <?php
-                            // n3mlo max dyal rows common binat 3 arrays
-                            $maxRows = max(count($patientStatus), count($doctorStatus), count($departmentStatus));
-                            for ($i = 0; $i < $maxRows; $i++):
-                                $p = $patientStatus[$i] ?? null;
-                                $d = $doctorStatus[$i] ?? null;
-                                $dep = $departmentStatus[$i] ?? null;
-                            ?>
-                            <tr class="hover:bg-gray-700/50 transition">
-                                <td class="py-4 px-6">
-                                    <?= $p ? htmlspecialchars($p['first_name'].' '.$p['last_name']) : '-' ?>
-                                </td>
-                                <td class="py-4 px-6">
-                                    <?= $d ? htmlspecialchars($d['first_name'].' '.$d['last_name']) : '-' ?>
-                                </td>
-                                <td class="py-4 px-6">
-                                    <?= $dep ? htmlspecialchars($dep['departmemt_name']) : '-' ?>
-                                </td>
-                            </tr>
-                            <?php endfor; ?>
-                        </tbody>
-                    </table>
+                   <canvas id="myChart"></canvas>
                 </div>
             </section>
         </main>
@@ -154,6 +125,29 @@ $departmentStatus = $pdo->query("SELECT departmemt_name FROM departments LIMIT 5
                 }
             }
         }
+
+        
+                    const ctx = document.getElementById('myChart');
+
+                    new Chart(ctx, {
+                      type: 'bar',
+                      data: {
+                        labels: ['Patient', 'Doctor', 'Departement'],
+                        datasets: [{
+                          label: 'Total',
+                          data: [<?php echo $totalPatients; ?>,<?php echo $totalDoctors; ?>, <?php echo $totalDepartments; ?>],
+                          borderWidth: 1
+                        }]
+                      },
+                      options: {
+                        scales: {
+                          y: {
+                            beginAtZero: true
+                          }
+                        }
+                      }
+                    });
+                  
     </script>
 </body>
 </html>

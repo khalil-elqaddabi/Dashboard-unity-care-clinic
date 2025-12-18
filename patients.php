@@ -53,7 +53,7 @@ $patients = $pdo->query("SELECT * FROM patients ORDER BY patient_id DESC")
     <thead>
       <tr class="border-b border-gray-700">
         <th class="py-2 text-left">ID</th>
-        <th class="py-2 text-left">Name</th>
+        <th class="py-2 text-left">Full Name</th>
         <th class="py-2 text-left">Phone</th>
         <th class="py-2 text-left">Actions</th>
       </tr>
