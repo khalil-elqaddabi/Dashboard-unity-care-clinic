@@ -1,7 +1,6 @@
 <?php
 require '../config.php';
 
-// 1) jib patient b id mn URL
 if (!isset($_GET['id'])) {
     die('No ID');
 }
@@ -15,7 +14,6 @@ if (!$patient) {
     die('Patient not found');
 }
 
-// 2) ila form tsift, dir UPDATE
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sql = "UPDATE patients
             SET first_name = :first_name,
