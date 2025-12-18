@@ -2,18 +2,20 @@
 require 'config.php';
 
 // Total counts
-$totalPatients = $pdo->query("SELECT COUNT(*) FROM patients")->fetchColumn();
-$totalDoctors = $pdo->query("SELECT COUNT(*) FROM dortors")->fetchColumn();
-$totalDepartments = $pdo->query("SELECT COUNT(*) FROM departments")->fetchColumn();
+$result = $conn->query("SELECT COUNT(*) AS total FROM patients");
+    $row =$result->fetch_assoc();
+    $totalPatients = (int)$row['total'];
+    
+    
+$result = $conn->query("SELECT COUNT(*) AS total FROM dortors");
+    $row =$result->fetch_assoc();
+    $totalDoctors = (int)$row['total'];
 
-// Status simple: njiبو chi names bach nعرضو 3 lignes
-$patientStatus = $pdo->query("SELECT first_name, last_name FROM patients LIMIT 5")
-                    ->fetchAll(PDO::FETCH_ASSOC);
-$doctorStatus = $pdo->query("SELECT first_name, last_name FROM dortors LIMIT 5")
-                    ->fetchAll(PDO::FETCH_ASSOC);
-$departmentStatus = $pdo->query("SELECT departmemt_name FROM departments LIMIT 5")
-                        ->fetchAll(PDO::FETCH_ASSOC);
-?>
+$result = $conn->query("SELECT COUNT(*) AS total FROM departments");
+    $row =$result->fetch_assoc();
+    $totalDepartments = (int)$row['total'];
+
+    ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

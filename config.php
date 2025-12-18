@@ -1,14 +1,14 @@
 <?php
 $host = 'localhost';
-$dbname = 'backend v1 unity care clinic'; // smi dyal database dyalk mn phpMyAdmin
+$dbname = 'backend v1 unity care clinic'; 
 $username = 'root';
-$password = ''; // bla password f Laragon default
+$password = ''; 
 
-try {
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    // echo "Connected!";
-} catch(PDOException $e) {
-    die("Connection failed: " . $e->getMessage());
+$conn = new mysqli($host, $username, $password, $dbname);
+
+if($conn-> connect_error){
+    die("connection failed : ".$conn->connect_error);
 }
+$conn->set_charset("utf8mb4");
+
 ?>
