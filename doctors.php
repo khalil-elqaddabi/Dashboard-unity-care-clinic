@@ -93,6 +93,13 @@ $doctors = $pdo->query("
             <td class="py-2"><?= htmlspecialchars($d['specialization']) ?></td>
             <td class="py-2"><?= htmlspecialchars($d['departmemt_name'] ?? '-') ?></td>
             <td class="py-2"><?= htmlspecialchars($d['location'] ?? '-') ?></td>
+             <td class="py-2">
+                <a href="edit_fills/doctors_edit.php?id=<?= $d['doctor_id'] ?>"
+                   class="text-yellow-400 mr-2">Edit</a>
+                <a href="edit_fills/doctors_delete.php?id=<?= $d['doctor_id'] ?>"
+                   onclick="return confirm('Delete this doctor?')"
+                   class="text-red-400">Delete</a>
+            </td>
         </tr>
     <?php endforeach; ?>
     </tbody>
