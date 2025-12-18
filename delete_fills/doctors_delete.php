@@ -8,7 +8,7 @@ if (!isset($_GET['id'])) {
 
 $id = (int) $_GET['id'];
 
-$sql  = "DELETE FROM dortors WHERE doctor_id = ?";
+$sql = "DELETE FROM dortors WHERE doctor_id = ?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $id);
 $stmt->execute();
