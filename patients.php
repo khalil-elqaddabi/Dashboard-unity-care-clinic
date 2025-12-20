@@ -4,41 +4,40 @@ require 'config.php';
 // CREATE
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create'])) {
 
-  $first_name = $_POST['first_name'];
-  $last_name = $_POST['last_name'];
-  $gender = $_POST['gender'];
-  $dob = $_POST['date_of_birth'];
-  $phone = $_POST['phone_number'];
-  $email = $_POST['patient_email'];
-  $adress = $_POST['adress'];
+    $first_name    = $_POST['first_name'];
+    $last_name     = $_POST['last_name'];
+    $gender        = $_POST['gender'];
+    $dob           = $_POST['date_of_birth'];
+    $phone         = $_POST['phone_number'];
+    $email         = $_POST['patient_email'];
+    $adress        = $_POST['adress'];
 
-  $sql = "INSERT INTO patients
+    $sql = "INSERT INTO patients
             (first_name, last_name, gender, date_of_birth, phone_number, patient_email, adress)
             VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-  $stmt = $conn->prepare($sql);
-  $stmt->bind_param(
-    "sssssss",
-    $first_name,
-    $last_name,
-    $gender,
-    $dob,
-    $phone,
-    $email,
-    $adress
-  );
-  $stmt->execute();
-  $stmt->close();
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("sssssss",
+        $first_name,
+        $last_name,
+        $gender,
+        $dob,
+        $phone,
+        $email,
+        $adress
+    );
+    $stmt->execute();
+    $stmt->close();
 
-  header('Location: patients.php');
-  exit;
+    header('Location: patients.php');
+    exit;
 }
 
 // READ
 $patients = [];
 $result = $conn->query("SELECT * FROM patients ORDER BY patient_id DESC");
 while ($row = $result->fetch_assoc()) {
-  $patients[] = $row;
+    $patients[] = $row;
 }
 $result->free();
 ?>
@@ -79,18 +78,18 @@ $result->free();
     </thead>
     <tbody>
       <?php foreach ($patients as $p): ?>
-        <tr class="border-b border-gray-800">
-          <td class="py-2"><?= htmlspecialchars($p['patient_id']) ?></td>
-          <td class="py-2">
-            <?= htmlspecialchars($p['first_name'] . ' ' . $p['last_name']) ?>
-          </td>
-          <td class="py-2"><?= htmlspecialchars($p['phone_number']) ?></td>
-          <td class="py-2">
-            <a href="edit_fills/patients_edit.php?id=<?= $p['patient_id'] ?>" class="text-yellow-400 mr-2">Edit</a>
-            <a href="delete_fills/patients_delete.php?id=<?= $p['patient_id'] ?>" onclick="return confirm('Delete?')"
-              class="text-red-400">Delete</a>
-          </td>
-        </tr>
+      <tr class="border-b border-gray-800">
+        <td class="py-2"><?= htmlspecialchars($p['patient_id']) ?></td>
+        <td class="py-2">
+          <?= htmlspecialchars($p['first_name'].' '.$p['last_name']) ?>
+        </td>
+        <td class="py-2"><?= htmlspecialchars($p['phone_number']) ?></td>
+        <td class="py-2">
+          <a href="edit_fills/patients_edit.php?id=<?= $p['patient_id'] ?>" class="text-yellow-400 mr-2">Edit</a>
+          <a href="patients_delete.php?id=<?= $p['patient_id'] ?>"
+             onclick="return confirm('Delete?')" class="text-red-400">Delete</a>
+        </td>
+      </tr>
       <?php endforeach; ?>
     </tbody>
   </table>
