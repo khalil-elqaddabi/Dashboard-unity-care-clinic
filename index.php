@@ -1,24 +1,25 @@
+<?php
+require 'config.php';
+
+// Total counts
+$result = $conn->query("SELECT COUNT(*) AS total FROM patients");
+$row = $result->fetch_assoc();
+$totalPatients = (int) $row['total'];
 
 
-<?php require 'config.php'; 
- 
- $result = $conn->query("SELECT COUNT(*) AS total FROM patients"); 
- 
- $row =$result->fetch_assoc();
+$result = $conn->query("SELECT COUNT(*) AS total FROM dortors");
+$row = $result->fetch_assoc();
+$totalDoctors = (int) $row['total'];
 
-$totalPatients = (int)$row['total']; $result = $conn->query("SELECT COUNT(*) AS total FROM dortors");
-$row =$result->fetch_assoc(); 
-
-$totalDoctors = (int)$row['total']; $result = $conn->query("SELECT COUNT(*) AS total FROM departments");
-$row =$result->fetch_assoc();
-
-$totalDepartments = (int)$row['total'];
-
+$result = $conn->query("SELECT COUNT(*) AS total FROM departments");
+$row = $result->fetch_assoc();
+$totalDepartments = (int) $row['total'];
 
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +28,9 @@ $totalDepartments = (int)$row['total'];
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://kit.fontawesome.com/fd784d3edb.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body class="bg-gray-900 text-white min-h-screen font-montserrat">
     <!-- Header -->
     <header class="bg-gray-800 shadow-lg px-6 py-4">
@@ -56,12 +59,14 @@ $totalDepartments = (int)$row['total'];
                     <i class="fa-solid fa-stethoscope text-purple-400"></i>
                     <span>Doctors</span>
                 </a>
-                <a href="departments.php" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition">
+                <a href="departments.php"
+                    class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition">
                     <i class="fa-solid fa-building text-yellow-400"></i>
                     <span>Departments</span>
                 </a>
             </div>
-            <button class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition mt-auto">Logout</button>
+            <button
+                class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition mt-auto">Logout</button>
         </nav>
 
         <!-- Main Content -->

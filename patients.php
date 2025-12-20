@@ -43,26 +43,27 @@ $result->free();
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Patients CRUD</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-gray-900 text-white p-8">
   <a href="index.php" class="text-blue-400 underline mb-4 inline-block">← Back to Dashboard</a>
 
   <!-- Form CREATE -->
   <h1 class="text-2xl font-bold mb-4">Add Patient</h1>
   <form method="post" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-    <input name="first_name"  placeholder="First name"  class="p-2 rounded text-black" required>
-    <input name="last_name"   placeholder="Last name"   class="p-2 rounded text-black" required>
-    <input name="gender"      placeholder="Gender"      class="p-2 rounded text-black" required>
+    <input name="first_name" placeholder="First name" class="p-2 rounded text-black" required>
+    <input name="last_name" placeholder="Last name" class="p-2 rounded text-black" required>
+    <input name="gender" placeholder="Gender" class="p-2 rounded text-black" required>
     <input type="date" name="date_of_birth" class="p-2 rounded text-black" required>
-    <input name="phone_number"  placeholder="Phone"     class="p-2 rounded text-black" required>
-    <input name="patient_email" placeholder="Email"     class="p-2 rounded text-black" required>
-    <input name="adress"        placeholder="Address"   class="p-2 rounded text-black" required>
-    <button type="submit" name="create"
-            class="bg-blue-600 px-4 py-2 rounded mt-2">Save</button>
+    <input name="phone_number" placeholder="Phone" class="p-2 rounded text-black" required>
+    <input name="patient_email" placeholder="Email" class="p-2 rounded text-black" required>
+    <input name="adress" placeholder="Address" class="p-2 rounded text-black" required>
+    <button type="submit" name="create" class="bg-blue-600 px-4 py-2 rounded mt-2">Save</button>
   </form>
 
   <!-- Table READ -->
@@ -93,4 +94,5 @@ $result->free();
     </tbody>
   </table>
 </body>
+
 </html>
