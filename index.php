@@ -1,19 +1,22 @@
-<?php
-require 'config.php';
 
-// Total counts
-$totalPatients = $pdo->query("SELECT COUNT(*) FROM patients")->fetchColumn();
-$totalDoctors = $pdo->query("SELECT COUNT(*) FROM dortors")->fetchColumn();
-$totalDepartments = $pdo->query("SELECT COUNT(*) FROM departments")->fetchColumn();
 
-// Status simple: njiبو chi names bach nعرضو 3 lignes
-$patientStatus = $pdo->query("SELECT first_name, last_name FROM patients LIMIT 5")
-                    ->fetchAll(PDO::FETCH_ASSOC);
-$doctorStatus = $pdo->query("SELECT first_name, last_name FROM dortors LIMIT 5")
-                    ->fetchAll(PDO::FETCH_ASSOC);
-$departmentStatus = $pdo->query("SELECT departmemt_name FROM departments LIMIT 5")
-                        ->fetchAll(PDO::FETCH_ASSOC);
+<?php require 'config.php'; 
+ 
+ $result = $conn->query("SELECT COUNT(*) AS total FROM patients"); 
+ 
+ $row =$result->fetch_assoc();
+
+$totalPatients = (int)$row['total']; $result = $conn->query("SELECT COUNT(*) AS total FROM dortors");
+$row =$result->fetch_assoc(); 
+
+$totalDoctors = (int)$row['total']; $result = $conn->query("SELECT COUNT(*) AS total FROM departments");
+$row =$result->fetch_assoc();
+
+$totalDepartments = (int)$row['total'];
+
+
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,6 +24,7 @@ $departmentStatus = $pdo->query("SELECT departmemt_name FROM departments LIMIT 5
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Admin Dashboard - for admins only">
     <title>Admin Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://kit.fontawesome.com/fd784d3edb.js" crossorigin="anonymous"></script>
 </head>
@@ -65,36 +69,24 @@ $departmentStatus = $pdo->query("SELECT departmemt_name FROM departments LIMIT 5
             <!-- Stats Cards -->
             <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                 <div class="bg-gray-800 border border-gray-600 rounded-xl p-6 hover:border-blue-500 hover:shadow-lg transition-all duration-300 flex items-center gap-4">
-                    <!-- <i class="fa-solid fa-calendar text-cyan-400 text-3xl"></i> -->
-                                        <i class="fa-solid fa-user-md text-green-400"></i>
-
+                    <i class="fa-solid fa-user-md text-green-400"></i>
                     <div>
                         <p class="text-sm font-medium text-gray-400 mb-1">Total Patients</p>
-                        <p class="text-2xl font-bold">
-                            <?= htmlspecialchars($totalPatients) ?>
-                        </p>
+                        <p class="text-2xl font-bold"><?= htmlspecialchars($totalPatients) ?></p>
                     </div>
                 </div>
                 <div class="bg-gray-800 border border-gray-600 rounded-xl p-6 hover:border-blue-500 hover:shadow-lg transition-all duration-300 flex items-center gap-4">
-                    <!-- <i class="fa-solid fa-gamepad text-green-400 text-3xl"></i> -->
-                                        <i class="fa-solid fa-stethoscope text-purple-400"></i>
-
+                    <i class="fa-solid fa-stethoscope text-purple-400"></i>
                     <div>
                         <p class="text-sm font-medium text-gray-400 mb-1">Total Doctors</p>
-                        <p class="text-2xl font-bold">
-                            <?= htmlspecialchars($totalDoctors) ?>
-                        </p>
+                        <p class="text-2xl font-bold"><?= htmlspecialchars($totalDoctors) ?></p>
                     </div>
                 </div>
                 <div class="bg-gray-800 border border-gray-600 rounded-xl p-6 hover:border-blue-500 hover:shadow-lg transition-all duration-300 flex items-center gap-4">
-                    <!-- <i class="fa-solid fa-users text-purple-400 text-3xl"></i> -->
-                                        <i class="fa-solid fa-building text-yellow-400"></i>
-
+                    <i class="fa-solid fa-building text-yellow-400"></i>
                     <div>
                         <p class="text-sm font-medium text-gray-400 mb-1">Total Departments</p>
-                        <p class="text-2xl font-bold">
-                            <?= htmlspecialchars($totalDepartments) ?>
-                        </p>
+                        <p class="text-2xl font-bold"><?= htmlspecialchars($totalDepartments) ?></p>
                     </div>
                 </div>
             </section>
@@ -103,37 +95,7 @@ $departmentStatus = $pdo->query("SELECT departmemt_name FROM departments LIMIT 5
             <section class="bg-gray-800/40 backdrop-blur-sm border border-gray-600 rounded-xl p-6">
                 <h3 class="text-xl font-bold mb-6">Status</h3>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-sm">
-                        <thead>
-                            <tr class="border-b-2 border-gray-700">
-                                <th class="text-left py-4 px-6 font-semibold">Patients</th>
-                                <th class="text-left py-4 px-6 font-semibold">Doctors</th>
-                                <th class="text-left py-4 px-6 font-semibold">Departments</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-700">
-                            <?php
-                            // n3mlo max dyal rows common binat 3 arrays
-                            $maxRows = max(count($patientStatus), count($doctorStatus), count($departmentStatus));
-                            for ($i = 0; $i < $maxRows; $i++):
-                                $p = $patientStatus[$i] ?? null;
-                                $d = $doctorStatus[$i] ?? null;
-                                $dep = $departmentStatus[$i] ?? null;
-                            ?>
-                            <tr class="hover:bg-gray-700/50 transition">
-                                <td class="py-4 px-6">
-                                    <?= $p ? htmlspecialchars($p['first_name'].' '.$p['last_name']) : '-' ?>
-                                </td>
-                                <td class="py-4 px-6">
-                                    <?= $d ? htmlspecialchars($d['first_name'].' '.$d['last_name']) : '-' ?>
-                                </td>
-                                <td class="py-4 px-6">
-                                    <?= $dep ? htmlspecialchars($dep['departmemt_name']) : '-' ?>
-                                </td>
-                            </tr>
-                            <?php endfor; ?>
-                        </tbody>
-                    </table>
+                    <canvas id="myChart"></canvas>
                 </div>
             </section>
         </main>
@@ -154,6 +116,30 @@ $departmentStatus = $pdo->query("SELECT departmemt_name FROM departments LIMIT 5
                 }
             }
         }
+       
+                    const ctx = document.getElementById('myChart');
+
+                    new Chart(ctx, {
+                      type: 'bar',
+                      data: {
+                        labels: ['Patient', 'Doctor', 'Departement'],
+                        datasets: [{
+                          label: 'Total',
+                          data: [<?php echo $totalPatients; ?>,<?php echo $totalDoctors; ?>, <?php echo $totalDepartments; ?>],
+                          borderWidth: 1
+                        }]
+                      },
+                      options: {
+                        scales: {
+                          y: {
+                            beginAtZero: true
+                          }
+                        }
+                      }
+                    });
+                  
     </script>
 </body>
 </html>
+
+
