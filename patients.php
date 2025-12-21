@@ -86,7 +86,7 @@ $result->free();
         <td class="py-2"><?= htmlspecialchars($p['phone_number']) ?></td>
         <td class="py-2">
           <a href="edit_fills/patients_edit.php?id=<?= $p['patient_id'] ?>" class="text-yellow-400 mr-2">Edit</a>
-          <a href="patients_delete.php?id=<?= $p['patient_id'] ?>"
+          <a href="delete_fills/patients_delete.php?id=<?= $p['patient_id'] ?>"
              onclick="return confirm('Delete?')" class="text-red-400">Delete</a>
         </td>
       </tr>
